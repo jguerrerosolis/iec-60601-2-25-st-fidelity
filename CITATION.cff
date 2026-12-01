@@ -6,6 +6,7 @@ authors:
   - family-names: "Guerrero Solís"
     given-names: "Javier"
     affiliation: "Independent researcher, Málaga, Spain"
+    orcid: "https://orcid.org/0009-0003-9755-0120"
 version: "1.0.0"
 license: MIT
 repository-code: "https://github.com/jguerrerosolis/iec-60601-2-25-st-fidelity"
