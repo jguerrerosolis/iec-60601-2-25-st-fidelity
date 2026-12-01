@@ -1,6 +1,6 @@
 # When is the IEC 60601-2-25 impulse test sufficient for ST-segment fidelity?
 
-Code for the article *When is the IEC 60601-2-25 impulse test sufficient for ST-segment fidelity? Exact bounds for linear baseline-wander filters and conformance gaps for beat-gated methods*.
+Code for the article *When is the IEC 60601-2-25 impulse test sufficient for ST-segment fidelity? Bounds for linear baseline-wander filters and conformance gaps for beat-gated methods*.
 
 IEC 60601-2-25 (clause 201.12.4.107.1) gives two ways to show the low-frequency response of an electrocardiograph:
 
@@ -11,12 +11,12 @@ Annex AA says the impulse test is enough to protect the ST segment and that the 
 
 ## Main results
 
-- **Causal linear filters with a monotone kernel (Theorem 1).** Passing the impulse test bounds the ST error by 0.1 mV · |A_q| / (0.3 mV·s), where A_q is the net QRS area, plus small terms. The bound is exact and extends to zero-phase filters (Corollary 3) and to beat trains.
+- **Causal linear filters with a monotone kernel (Theorem 1).** Passing the impulse test bounds the ST error by 0.1 mV · |A_q| / (0.3 mV·s), where A_q is the net QRS area, plus small terms. The bound is explicit, at most about twice the exact worst case found by linear programming, and extends to zero-phase filters (Corollary 3) and to beat trains.
 - **Large-area QRS complexes are the exception.** In PTB-XL, V2 and V3 in left bundle branch block reach 0.3 mV·s at the 95th percentile, which is where the bound stops guaranteeing 0.1 mV.
 - **0.67 Hz.** No linear 0.67 Hz filter passes the impulse route (Proposition 0).
 - **The two routes are not equivalent (Proposition 1).** The classic 0.05 Hz high-pass passes the impulse test and fails the calibration route on ST slope. A zero-phase Butterworth at 0.45 Hz does the opposite.
 - **The monotone kernel is necessary (Proposition 2).** A linear filter with a 10 Hz all-pass section passes the whole impulse route and shifts the ST by 122 µV.
-- **Beat-gated methods are invisible to the impulse test (Proposition 3).** A method that acts only when it detects beats passes the impulse route like the identity. A gated cascaded median erases a 200 µV ST elevation at 60 bpm.
+- **Beat-gated methods are invisible to the impulse test (Proposition 3).** A method that acts only when it detects beats passes the impulse route like the identity, provided its detector ignores the test signals. A gated cascaded median erases a 200 µV ST elevation at 60 bpm.
 - **PR-knot spline (Proposition 4).** The error grows with drift curvature and with the square of the knot spacing. An early PVC can put its knot on the preceding T wave and shift the ST of the previous beat by up to 154 µV without any drift.
 - **PTB-XL, 600 records.** On semi-synthetic NORM records with a known ST deviation, every method except the gated median detects at least 99.5 % of the deviations. The gated median brings 47.7 % (95 % CI 41.7 to 53.3) of +200 µV elevations below 100 µV, against at most 0.2 % for the other methods. In a stress stratum with frequent PVCs or annotated drift it does so in 28.7 % of cases.
 
