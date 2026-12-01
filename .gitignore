@@ -7,5 +7,6 @@
 !output_phase*.txt
 !figs/
 !figs/*.png
+!proof.pdf
 !LICENSE
 !CITATION.cff
