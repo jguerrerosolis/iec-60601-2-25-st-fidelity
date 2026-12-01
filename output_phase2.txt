@@ -1,0 +1,199 @@
+== 1. Corollary 3: even (zero-phase) kernel, g(-t) = g(t), non-increasing on (0, inf) ==
+  forward-backward 1st-order high-pass, fc = 0.1098 Hz: displ. 99.5 uV, slope 0.069 mV/s -> pass
+  [OK] the reference even filter passes the impulse test  
+  C3 bound = (sig/a) sum_k max_{I_k} |W| (measure -dg on windows of length T); 'separate' = bound
+  that treats the ST point and the PR reference separately
+  QRS                     delta   C3 bound  even LP     real  C3/LP  separate  (uV)
+  normal qR, 90 ms         20ms       0.84     0.75     0.09   1.12      33.3
+  [OK] C3 normal qR, 90 ms, J+20: real <= LP <= bound  
+  normal qR, 90 ms         60ms       3.44     3.39     0.39   1.01      32.0
+  [OK] C3 normal qR, 90 ms, J+60: real <= LP <= bound  
+  biphasic RS, 100 ms      20ms       7.49     6.59     0.84   1.14       7.5
+  [OK] C3 biphasic RS, 100 ms, J+20: real <= LP <= bound  
+  biphasic RS, 100 ms      60ms       7.49     6.76     0.83   1.11       7.5
+  [OK] C3 biphasic RS, 100 ms, J+60: real <= LP <= bound  
+  LBBB-like R, 160 ms      20ms       8.44     5.18     0.17   1.63     245.3
+  [OK] C3 LBBB-like R, 160 ms, J+20: real <= LP <= bound  
+  LBBB-like R, 160 ms      60ms       7.63     4.48     1.73   1.70     237.3
+  [OK] C3 LBBB-like R, 160 ms, J+60: real <= LP <= bound  
+  R 200 ms, 3.5 mV         20ms      14.51     7.52     0.00   1.93     429.3
+  [OK] C3 R 200 ms, 3.5 mV, J+20: real <= LP <= bound  
+  R 200 ms, 3.5 mV         60ms      13.14     6.48     3.29   2.03     415.3
+  [OK] C3 R 200 ms, 3.5 mV, J+60: real <= LP <= bound  
+  [OK] the C3 bound is at most 2.5 times the exact worst case  maximum 2.03
+
+== 2. Corollary 4: periodic train with P, T and ST (causal high-pass at the test limit) ==
+     RR     ST      real C4 bound  (uV, J+60)
+   0.6s     +0       4.7     40.3
+  [OK] C4 RR 0.6, ST +0: real <= bound  
+   0.6s   +200       5.6     58.1
+  [OK] C4 RR 0.6, ST +200: real <= bound  
+   0.6s   -200       3.8     53.2
+  [OK] C4 RR 0.6, ST -200: real <= bound  
+   0.8s     +0       5.9     41.5
+  [OK] C4 RR 0.8, ST +0: real <= bound  
+   0.8s   +200       7.2     61.7
+  [OK] C4 RR 0.8, ST +200: real <= bound  
+   0.8s   -200       4.6     55.7
+  [OK] C4 RR 0.8, ST -200: real <= bound  
+   1.0s     +0       6.6     42.6
+  [OK] C4 RR 1.0, ST +0: real <= bound  
+   1.0s   +200       8.3     64.9
+  [OK] C4 RR 1.0, ST +200: real <= bound  
+   1.0s   -200       5.0     57.9
+  [OK] C4 RR 1.0, ST -200: real <= bound  
+   1.5s     +0       7.7     44.8
+  [OK] C4 RR 1.5, ST +0: real <= bound  
+   1.5s   +200       9.9     71.6
+  [OK] C4 RR 1.5, ST +200: real <= bound  
+   1.5s   -200       5.5     62.5
+  [OK] C4 RR 1.5, ST -200: real <= bound  
+
+== 3. Non-monotone kernels: all-pass section at the blind frequencies f0 = 10k Hz ==
+  Largest bandwidth estimated from the slope condition: sqrt(sig/(4 pi^2 a T)) = 0.159 Hz
+    f0     BW      displ.   slope  impulse  ST err.
+    10   0.05      37.6uV   0.033     pass  107.7uV
+    10   0.10      38.9uV   0.117     pass  122.0uV
+    10   0.20      44.1uV   0.440     fail  139.5uV
+    20   0.05      37.5uV   0.033     pass   53.9uV
+    20   0.10      38.2uV   0.118     pass   62.9uV
+    20   0.20      40.9uV   0.444     fail   75.2uV
+    30   0.05      37.5uV   0.033     pass   18.4uV
+    30   0.10      38.0uV   0.118     pass   20.3uV
+    30   0.20      39.8uV   0.446     fail   22.6uV
+    40   0.05      37.5uV   0.033     pass    6.6uV
+    40   0.10      37.8uV   0.117     pass    7.1uV
+    40   0.20      39.2uV   0.443     fail    7.7uV
+  Chosen: high-pass 0.02 Hz + all-pass 10 Hz, BW 0.10 Hz: A 1.003, E 0.954, impulse 38.9 uV / 0.117 mV/s, ST error 122 uV (RR 1.00 s) and 32 uV (RR 0.97 s)
+  [OK] non-monotone LTI counterexample: passes A, E and impulse and shifts the ST level by >= 100 uV  
+
+== 4. Conformance matrix ==
+  operator                              A      E  impulse (uV) CAL ST/slope/overshoot      CAL  ST +200 uV, 60 bpm
+  1st-order high-pass 0.05 Hz       1.002  1.002       93  yes    19.2/0.089/ 19.3 fail   robust         192 uV
+  1st-order high-pass 0.02 Hz       1.003  0.994       37  yes     7.7/0.034/  7.7 pass   robust         196 uV
+  1st-order high-pass 0.5 Hz        0.802  1.103      791   no   178.2/1.099/187.6 fail   robust         117 uV
+  zero-phase Butterworth-2 0.45 Hz  0.915  1.005      238   no     9.5/0.018/  4.6 pass   robust         198 uV
+  all-pass 10 Hz (counterexample)   1.003  0.954       39  yes  1072.6/33.320/1098.7 fail   robust         112 uV
+  wavelet L9 (0.49 Hz)              1.086  1.000      372   no     6.8/0.004/  1.4 pass   robust         200 uV
+  wavelet L8 (0.98 Hz)              0.191  1.029      718   no   167.3/0.798/167.3 fail   robust         113 uV
+  median 200/600                    0.196  1.000        0  yes    82.5/0.731/ 82.5 fail   robust           0 uV
+  gated median 200/600              1.002  1.000        0  yes    82.5/0.731/ 82.5 fail   robust           0 uV
+  PR spline, exact fiducials        1.002  1.000        0  yes     6.1/0.000/  0.0 pass   robust         200 uV
+  PR spline, fiducials +-20 ms      1.002  1.000        0  yes    22.6/0.081/ 17.6 fail   robust         200 uV
+  (A and E: ratio; CAL: largest ST error in uV / largest slope in mV/s / largest overshoot
+   in uV (peak before and after the QRS, limit < 25 uV); 'robust' = same
+   CAL verdict with the 6 variants of T-wave shape and ST return)
+  [OK] causal 0.05 Hz: passes A, E and impulse, fails CAL (routes not equivalent)  
+  [OK] zero-phase Butterworth 2 0.45 Hz: passes A and CAL, fails impulse  
+  [OK] median: passes impulse, fails A and CAL  
+  [OK] gated median: passes A, E and impulse, fails CAL and erases the ST (< 100 uV out of 200)  
+  [OK] spline with exact fiducials: passes everything and preserves the ST  
+
+== 5. Vulnerability maps: measured ST at J+60 (uV) for a true ST of +200 uV ==
+
+  -- heart rate (columns, bpm) against ST-T duration (QT scale factor) (rows). '*' = error >= 100 uV in some beat --
+  gated median 200/600   (cells with error >= 100 uV: 30 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.8    0*  174   195   199   200   200   200   200   200   282   331*  333*
+       0.9    0*    0*  137   196   195   200   200   204   268   343*  357*  358*
+       1.0    0*    0*    0*   91*  183   196   200   200   355*  355*  343*  316*
+       1.1    0*    0*    0*    0*   42*  141   200   295   320*  312*  277   316*
+       1.2    0*    0*    0*    0*    0*    5*  206   263   281   252   272   281 
+  PR spline, fiducials +-20 ms   (cells with error >= 100 uV: 0 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.8  200   200   200   200   200   200   200   200   200   200   199   200 
+       0.9  200   200   200   200   200   200   200   200   200   200   200   200 
+       1.0  200   200   200   200   200   200   200   200   200   200   200   200 
+       1.1  200   200   200   200   200   200   200   200   200   200   200   200 
+       1.2  200   200   200   200   200   200   200   200   200   200   200   200 
+  wavelet L9 (0.49 Hz)   (cells with error >= 100 uV: 0 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.8  200   200   200   200   200   200   200   200   200   200   199   200 
+       0.9  200   200   200   200   200   200   200   200   200   200   200   200 
+       1.0  200   200   200   200   200   200   200   200   200   200   200   200 
+       1.1  200   200   200   200   200   200   200   200   200   200   200   200 
+       1.2  200   200   200   200   200   200   200   200   200   200   200   200 
+  zero-phase Butterworth-2 0.45 Hz   (cells with error >= 100 uV: 0 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.8  196   198   199   199   200   200   200   200   200   200   199   200 
+       0.9  195   197   198   199   199   200   200   200   200   200   200   200 
+       1.0  195   197   198   199   199   199   200   200   200   200   200   200 
+       1.1  194   197   198   199   199   199   200   200   200   200   200   200 
+       1.2  193   196   198   199   199   199   200   200   200   200   200   200 
+  all-pass 10 Hz (counterexample)   (cells with error >= 100 uV: 15 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.8  135   135   118   183   184   182    78*  181    80*  181   178    50*
+       0.9  137   123   124   180   182   185    49*  184    48*  182   181    55*
+       1.0  137   126   111   181   180   183    67*  184    22*  185   185    18*
+       1.1  138   127   116   183   182   181    92*  182    46*  186   184   -17*
+       1.2  137   128   117   182   183   183    80*  182    75*  184   181    -0*
+  1st-order high-pass 0.05 Hz   (cells with error >= 100 uV: 0 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.8  190   191   191   192   192   193   193   194   194   195   195   196 
+       0.9  190   191   192   192   193   193   194   194   195   195   196   196 
+       1.0  191   192   192   193   194   194   195   195   196   196   197   197 
+       1.1  191   192   193   193   194   195   195   196   196   197   198   198 
+       1.2  192   192   193   194   195   195   196   197   197   198   198   199 
+
+  -- heart rate (columns, bpm) against T-wave amplitude (mV) (rows). '*' = error >= 100 uV in some beat --
+  gated median 200/600   (cells with error >= 100 uV: 38 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.1    3*   10*   57*  131   188   196   200   200   301*  331*  337*  308*
+       0.2    0*    0*    5*  108   185   196   200   200   339*  355*  346*  316*
+       0.3    0*    0*    0*   91*  183   196   200   200   355*  355*  343*  316*
+      0.45    0*    0*    0*   65*  179   196   200   201   362*  353*  340*  316*
+       0.6    0*    0*    0*   48*  175   196   200   203   357*  352*  338*  316*
+  PR spline, fiducials +-20 ms   (cells with error >= 100 uV: 0 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.1  200   200   200   200   200   200   200   200   200   200   200   200 
+       0.2  200   200   200   200   200   200   200   200   200   200   200   200 
+       0.3  200   200   200   200   200   200   200   200   200   200   200   200 
+      0.45  200   200   200   200   200   200   200   200   200   200   200   200 
+       0.6  200   200   200   200   200   200   200   200   200   200   200   200 
+  wavelet L9 (0.49 Hz)   (cells with error >= 100 uV: 0 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.1  200   200   200   200   200   200   200   200   200   200   200   200 
+       0.2  200   200   200   200   200   200   200   200   200   200   200   200 
+       0.3  200   200   200   200   200   200   200   200   200   200   200   200 
+      0.45  200   200   200   200   200   200   200   200   200   200   200   200 
+       0.6  200   200   200   200   200   200   200   200   200   200   200   200 
+  zero-phase Butterworth-2 0.45 Hz   (cells with error >= 100 uV: 0 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.1  196   198   199   199   199   200   200   200   200   200   200   200 
+       0.2  195   197   198   199   199   200   200   200   200   200   200   200 
+       0.3  195   197   198   199   199   199   200   200   200   200   200   200 
+      0.45  193   196   198   199   199   199   200   200   200   200   200   200 
+       0.6  192   196   197   198   199   199   199   200   200   200   200   200 
+  all-pass 10 Hz (counterexample)   (cells with error >= 100 uV: 15 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.1  137   127   114   181   181   182    72*  183    41*  184   183    21*
+       0.2  137   126   112   181   181   182    69*  184    31*  184   184    20*
+       0.3  137   126   111   181   180   183    67*  184    22*  185   185    18*
+      0.45  137   126   109   180   180   183    63*  186     7*  186   187    16*
+       0.6  138   125   107   180   179   183    60*  187    -8*  187   189    14*
+  1st-order high-pass 0.05 Hz   (cells with error >= 100 uV: 0 of 60)
+              40    50    60    70    80    90   100   110   120   130   140   150
+       0.1  190   191   191   192   193   193   194   194   195   195   196   196 
+       0.2  190   191   192   192   193   194   194   195   195   196   196   197 
+       0.3  191   192   192   193   194   194   195   195   196   196   197   197 
+      0.45  191   192   193   194   194   195   195   196   197   197   198   198 
+       0.6  192   193   193   194   195   196   196   197   197   198   198   199 
+
+  -- Depression of -200 uV (QT factor 1.0, T 0.3 mV): measured ST at J+60 (uV) --
+                                      40    50    60    70    80    90   100   110   120   130   140   150
+    gated median 200/600            -200  -200  -200  -200  -200  -200  -200  -200  -200  -200  -204  -200
+    PR spline, fiducials +-20 ms    -200  -200  -200  -200  -200  -200  -200  -200  -200  -200  -200  -200
+    wavelet L9 (0.49 Hz)            -200  -200  -200  -200  -200  -200  -200  -200  -200  -200  -200  -200
+    zero-phase Butterworth-2 0.45 Hz  -198  -199  -199  -199  -199  -200  -200  -200  -200  -200  -200  -200
+    all-pass 10 Hz (counterexample)  -267  -280  -292  -224  -225  -221  -340  -221  -384  -219  -222  -394
+    1st-order high-pass 0.05 Hz     -205  -205  -205  -204  -204  -204  -204  -203  -203  -203  -202  -202
+
+  -- Spline: heart rate against random fiducial error (+-ms) --
+                40    50    60    70    80    90   100   110   120   130   140   150   (largest per-beat error, uV)
+       0 ms     0     0     0     0     0     0     0     0     0     0     0     0
+      10 ms     0     0     0     0     0     0     0     0     0     0     0     0
+      20 ms     0     0     0     0     0     0     0     0     0     0     0     0
+      30 ms     0     0     0     0     0     0     0     0     0     0     0     0
+      40 ms     0     1     1     3     3     4     4     4     5     6     8     6
+
+ALL OK

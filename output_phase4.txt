@@ -1,0 +1,64 @@
+== 1. Proposition 4 (i): PR spline with drift, isoelectric knots ==
+  drift b(t) = A sin(2 pi f t + phi) (+ second component); error = ST(x - s) - ST(drift-free ECG)
+    HR  f (Hz)  A (mV)  dt (ms)  ||b2||  max|err|    bound err/bound  (uV)
+    40    0.10    1.00        0    0.39       0.7    220.2     0.003
+    40    0.10    1.00       20    0.39       0.7    269.2     0.002
+    40    0.40    0.30        0    1.89     194.9   1057.1     0.184
+    40    0.40    0.30       20    1.89     195.2   1292.0     0.151
+    60    0.10    1.00        0    0.39       0.2    137.3     0.001
+    60    0.10    1.00       20    0.39       0.2    170.5     0.001
+    60    0.40    0.30        0    1.89      55.2    659.1     0.084
+    60    0.40    0.30       20    1.89      58.7    818.3     0.072
+    80    0.10    1.00        0    0.39       0.0     95.9     0.000
+    80    0.10    1.00       20    0.39       0.2    121.1     0.002
+    80    0.40    0.30        0    1.89      14.2    460.2     0.031
+    80    0.40    0.30       20    1.89      14.3    581.4     0.025
+   100    0.10    1.00        0    0.39       0.3     71.0     0.004
+   100    0.10    1.00       20    0.39       0.3     91.5     0.003
+   100    0.40    0.30        0    1.89       5.2    340.8     0.015
+   100    0.40    0.30       20    1.89       5.7    439.3     0.013
+   120    0.10    1.00        0    0.39       0.1     54.4     0.001
+   120    0.10    1.00       20    0.39       0.4     71.8     0.005
+   120    0.40    0.30        0    1.89       2.2    261.2     0.009
+   120    0.40    0.30       20    1.89       2.0    344.6     0.006
+   150    0.10    1.00        0    0.39       0.1     37.8     0.002
+   150    0.10    1.00       20    0.39       0.5     52.0     0.010
+   150    0.40    0.30        0    1.89       0.7    181.6     0.004
+   150    0.40    0.30       20    1.89       1.0    249.8     0.004
+  144 configurations; error/bound ratio: maximum 0.190, median 0.011
+  [OK] Proposition 4 (i): the error never exceeds the bound  
+
+== 2. Proposition 4 (ii)-(iii): premature ventricular complex (PVC) ==
+  no drift: all the error comes from the PVC knot (eta = mean of the ECG over its window)
+  coupl. (s)  eta (uV) c before   c after err before    err after   pred-meas.
+        0.36     294.5    0.525    -0.116     -154.4         21.9      0.00 nV
+        0.40     163.3    0.470    -0.111      -76.6         12.0      0.00 nV
+        0.44       2.7    0.425    -0.106       -1.1          0.2      0.00 nV
+        0.50       0.0    0.372    -0.102        0.0          0.0      0.00 nV
+        0.60       0.0    0.308    -0.097        0.0          0.0      0.00 nV
+  [OK] Proposition 4 (ii): the error is exactly -sum eta_k c_k (linearity, < 1 uV)  0.0 nV
+
+  (iii) undetected PVC (no knot) with 0.25 Hz, 0.5 mV drift:
+    PVC detected  : largest error in the beat before the PVC    1.1 uV; bound with h = 1 RR:  429.1 uV
+    PVC missed    : largest error in the beat before the PVC   11.5 uV; bound with h = 2 RR:  947.3 uV
+  [OK] Proposition 4 (iii): without the PVC knot, the error satisfies the bound with h = 2 RR  
+
+== 3. Assumption of Proposition 3: detectors on the test signals of 201.12.4.107.1.1 ==
+  signal                           xqrs  vel. peaks      final beats
+  A: sine 0.67 Hz, 1 mV p-p           0          15                0
+  A: sine 1 Hz, 1 mV p-p              0          21                0
+  A: sine 2 Hz, 1 mV p-p              0          17                0
+  A: sine 5 Hz, 1 mV p-p              0          28                1
+  A: sine 10 Hz, 1 mV p-p            33          30                0
+  A: sine 20 Hz, 1 mV p-p            32          31                0
+  A: sine 30 Hz, 1 mV p-p            33          30                0
+  A: sine 40 Hz, 1 mV p-p             1          30                0
+  E: triangle 20 ms, 1 Hz            10          10                0
+  E: triangle 200 ms, 1 Hz            0          10                0
+  pulse 3 mV x 100 ms                 1           1                0
+  signals on which the full detector returns >= 2 beats (the gated median acts): 0 of 11: []
+  gated median with the real detector: A 1.002 (pass), E 1.000 (pass), impulse 0 uV / 0.000 mV/s (pass)
+  [OK] the detector does not fire on the pulse (the gated median passes the impulse test)  
+  [OK] verdict of the gated median with the real detector consistent with the observed triggers  
+
+ALL OK

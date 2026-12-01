@@ -1,0 +1,9 @@
+# Only the code, its reference outputs and the figures are published.
+*
+!.gitignore
+!README.md
+!requirements.txt
+!*.py
+!output_phase*.txt
+!figs/
+!figs/*.png

@@ -1,0 +1,62 @@
+== 1. Impulse test (201.12.4.107.1.1.2) ==
+  causal 1st-order high-pass, fc* = 0.0540 Hz      displ.    99.7 uV  slope  0.034 mV/s  -> PASS
+  causal 1st-order high-pass, 0.05 Hz              displ.    92.6 uV  slope  0.029 mV/s  -> PASS
+  causal 1st-order high-pass, 0.5 Hz (monitor)     displ.   794.9 uV  slope  2.497 mV/s  -> fail
+  zero-phase 1st-order high-pass, 0.67 Hz          displ.   503.6 uV  slope  2.120 mV/s  -> fail
+  zero-phase 2nd-order Butterworth, 0.67 Hz        displ.   433.3 uV  slope  0.851 mV/s  -> fail
+  cascaded median 200/600 ms                       displ.     0.0 uV  slope  0.000 mV/s  -> PASS
+  [OK] 1st order passes just below fc* and not at 0.5 Hz  
+  [OK] the cascaded median passes the test  
+
+== 2. Theorem 1: closed-form bound vs LP worst case vs real filter (isolated QRS-only beat) ==
+  QRS                           delta     A_q   |q|_1  |Q|inf     bound      LP    real   (uV)
+  normal qR, 90 ms               20ms  0.0315  0.0426  0.0362      16.6    10.9    10.4
+  [OK] normal qR, 90 ms, J+20: real <= LP <= bound  
+  normal qR, 90 ms               60ms  0.0315  0.0426  0.0362      15.4    10.6    10.3
+  [OK] normal qR, 90 ms, J+60: real <= LP <= bound  
+  normal qR, 90 ms               80ms  0.0315  0.0426  0.0362      14.7    10.6    10.2
+  [OK] normal qR, 90 ms, J+80: real <= LP <= bound  
+  biphasic RS, 100 ms            20ms -0.0000  0.0750  0.0375       3.8     3.8     0.2
+  [OK] biphasic RS, 100 ms, J+20: real <= LP <= bound  
+  biphasic RS, 100 ms            60ms -0.0000  0.0750  0.0375       3.8     3.8     0.2
+  [OK] biphasic RS, 100 ms, J+60: real <= LP <= bound  
+  biphasic RS, 100 ms            80ms -0.0000  0.0750  0.0375       3.8     3.8     0.2
+  [OK] biphasic RS, 100 ms, J+80: real <= LP <= bound  
+  wide LBBB-like R, 160 ms       20ms  0.2000  0.2000  0.2000     122.7    66.7    65.5
+  [OK] wide LBBB-like R, 160 ms, J+20: real <= LP <= bound  
+  wide LBBB-like R, 160 ms       60ms  0.2000  0.2000  0.2000     114.7    66.7    64.6
+  [OK] wide LBBB-like R, 160 ms, J+60: real <= LP <= bound  
+  wide LBBB-like R, 160 ms       80ms  0.2000  0.2000  0.2000     110.7    66.7    64.2
+  [OK] wide LBBB-like R, 160 ms, J+80: real <= LP <= bound  
+  very wide tall R, 200 ms       20ms  0.3500  0.3500  0.3500     214.7   116.7   113.8
+  [OK] very wide tall R, 200 ms, J+20: real <= LP <= bound  
+  very wide tall R, 200 ms       60ms  0.3500  0.3500  0.3500     200.7   116.7   112.3
+  [OK] very wide tall R, 200 ms, J+60: real <= LP <= bound  
+  very wide tall R, 200 ms       80ms  0.3500  0.3500  0.3500     193.7   116.7   111.5
+  [OK] very wide tall R, 200 ms, J+80: real <= LP <= bound  
+
+  LP sup g(s) (pointwise evaluation of g, no quadrature) against gbar(s):
+    s =     0 ms   LP 0.4323   gbar 0.4333 1/s
+  [OK] Lemma 1 exact at s = 0 ms (+-1 %)  
+    s =    20 ms   LP 0.4123   gbar 0.4133 1/s
+  [OK] Lemma 1 exact at s = 20 ms (+-1 %)  
+    s =    60 ms   LP 0.3723   gbar 0.3733 1/s
+  [OK] Lemma 1 exact at s = 60 ms (+-1 %)  
+    s =   100 ms   LP 0.3333   gbar 0.3333 1/s
+  [OK] Lemma 1 exact at s = 100 ms (+-1 %)  
+    s =   200 ms   LP 0.3333   gbar 0.3333 1/s
+  [OK] Lemma 1 exact at s = 200 ms (+-1 %)  
+
+== 3. Counterexample: measured ST (J+60 ms) in full beats with P, T and shifted ST ==
+     RR  true ST     median    error   1st order fc*    error  (uV)
+   1.0s      0.0        0.0     +0.0            -6.4     -6.4
+   1.0s    100.0        0.0   -100.0            93.4     -6.6
+   1.0s    200.0        0.0   -200.0           193.3     -6.7
+   1.0s   -100.0     -100.0     +0.0          -106.3     -6.3
+   0.6s      0.0        0.0     +0.0            -4.3     -4.3
+   0.6s    100.0      100.0     +0.0            96.6     -3.4
+   0.6s    200.0      200.0     +0.0           197.5     -2.5
+   0.6s   -100.0     -100.0     +0.0          -105.2     -5.2
+  [OK] the median passes the test and shifts the ST level by >= 100 uV in some realistic beat  worst error 200 uV
+
+ALL OK

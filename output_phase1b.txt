@@ -1,0 +1,31 @@
+== 1. Zero phase with overall -3 dB at 0.67 Hz: post-pulse displacement (uV) against tau_g ==
+  family                         0ms    50ms   100ms   150ms   200ms   250ms   300ms   min tau_g   |H(0.67)|/|H(10)|
+  ideal (brick-wall)             401     392     377     357     332     303     271       535 ms      0.200
+  Butterworth 1 fwd-bwd          356     311     271     237     207     180     158       470 ms      0.707
+  Butterworth 2 fwd-bwd          352     340     321     298     273     246     219       545 ms      0.707
+  FIR Hamming                    383     375     362     344     322     296     267       555 ms      0.707
+  FIR Kaiser (beta 8)            380     372     359     342     320     295     266       560 ms      0.707
+  [OK] every family exceeds 0.1 mV for any tau_g <= 250 ms  smallest tau_g across families = 470 ms
+
+== 2. Ideal high-pass, closed form: (a/pi) Si(2 pi fc T) = 398.1 uV (numerical 400.9 uV); analytical smallest tau_g 539 ms ==
+  [OK] closed form = numerical (ideal, tau_g = 0, +-1 %)  
+  [OK] analytical smallest tau_g = numerical (+-10 ms)  
+
+== 3. Compatible region: largest -3 dB cut-off that passes each test (tau_g = 0) ==
+  family                        impulse     test A
+  ideal (brick-wall)            0.167 Hz    0.667 Hz   -> compatible if fc <= 0.167 Hz
+  [OK] ideal (brick-wall): the impulse test is the binding one and fc = 0.67 Hz fails both  
+  Butterworth 1 fwd-bwd         0.171 Hz    0.348 Hz   -> compatible if fc <= 0.171 Hz
+  [OK] Butterworth 1 fwd-bwd: the impulse test is the binding one and fc = 0.67 Hz fails both  
+  Butterworth 2 fwd-bwd         0.188 Hz    0.482 Hz   -> compatible if fc <= 0.188 Hz
+  [OK] Butterworth 2 fwd-bwd: the impulse test is the binding one and fc = 0.67 Hz fails both  
+  FIR Hamming                   0.192 Hz    0.638 Hz   -> compatible if fc <= 0.192 Hz
+  [OK] FIR Hamming: the impulse test is the binding one and fc = 0.67 Hz fails both  
+  FIR Kaiser (beta 8)           0.198 Hz    0.629 Hz   -> compatible if fc <= 0.198 Hz
+  [OK] FIR Kaiser (beta 8): the impulse test is the binding one and fc = 0.67 Hz fails both  
+
+== 4. The guard interval makes the test vacuous: causal high-pass with g = 200 ms rectangle ==
+  displacement (uV) with tau_g = 0, 100, 200, 250 ms: [1500. 1440.    0.    0.]
+  [OK] with tau_g >= 200 ms a filter that removes the baseline in 200 ms passes  
+
+ALL OK
