@@ -10,7 +10,7 @@ treated as a parameter and swept in phase2.py.
 
 Note: list HH.4.1 of the standard calls CAL20110 an "elevation" and CAL20160 a "depression",
 but its reference-value tables and the naming scheme (7th digit: 1 = -200 uV, 6 = +200 uV)
-say the opposite. The tables are followed here.
+say the opposite. The Q-wave pair CAL20210/CAL20260 has the same swap. The tables are followed here.
 
 Units: s, mV.
 """
