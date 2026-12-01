@@ -60,7 +60,7 @@ PTB-XL v1.0.3 (Wagner et al. 2020) is available from PhysioNet under the Creativ
 
 ## Licence and citation
 
-The code is released under the MIT licence (`LICENSE`). Citation metadata are in `CITATION.cff`.
+The code is released under the MIT licence (`LICENSE`). Citation metadata are in `CITATION.cff`. Archived versions are on Zenodo: [doi:10.5281/zenodo.24720864](https://doi.org/10.5281/zenodo.24720864).
 
 ## Limitations
 
