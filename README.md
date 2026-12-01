@@ -1,6 +1,6 @@
 # When is the IEC 60601-2-25 impulse test sufficient for ST-segment fidelity?
 
-Code for the article *When is the IEC 60601-2-25 impulse test sufficient for ST-segment fidelity? Exact bounds for linear baseline filters and conformance gaps for beat-gated methods*.
+Code for the article *When is the IEC 60601-2-25 impulse test sufficient for ST-segment fidelity? Exact bounds for linear baseline-wander filters and conformance gaps for beat-gated methods*.
 
 IEC 60601-2-25 (clause 201.12.4.107.1) gives two ways to show the low-frequency response of an electrocardiograph:
 
@@ -57,6 +57,10 @@ On the first run, `ptbxl_eval.py` downloads from PhysioNet only the PTB-XL metad
 ## Data
 
 PTB-XL v1.0.3 (Wagner et al. 2020) is available from PhysioNet under the Creative Commons Attribution 4.0 licence. The official IEC calibration ECGs (CTS database) are commercial and were not used; `cal_ecg.py` rebuilds them from the reference tables in annex HH.
+
+## Licence and citation
+
+The code is released under the MIT licence (`LICENSE`). Citation metadata are in `CITATION.cff`.
 
 ## Limitations
 

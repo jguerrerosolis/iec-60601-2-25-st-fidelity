@@ -8,3 +8,5 @@
 !figs/
 !figs/*.png
 !proof.pdf
+!LICENSE
+!CITATION.cff

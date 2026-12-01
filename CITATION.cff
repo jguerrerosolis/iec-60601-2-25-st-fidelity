@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "When is the IEC 60601-2-25 impulse test sufficient for ST-segment fidelity? Code and reference outputs"
+type: software
+authors:
+  - family-names: "Guerrero Solís"
+    given-names: "Javier"
+    affiliation: "Independent researcher, Málaga, Spain"
+version: "1.0.0"
+license: MIT
+repository-code: "https://github.com/jguerrerosolis/iec-60601-2-25-st-fidelity"
+keywords:
+  - electrocardiography
+  - IEC 60601-2-25
+  - ST segment
+  - baseline wander
+  - conformance testing
+  - PTB-XL
